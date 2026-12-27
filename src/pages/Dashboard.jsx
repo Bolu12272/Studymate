@@ -1,10 +1,23 @@
+import { useState } from "react";
 import "../styles/Dashboard.css";
 import { Link } from "react-router-dom";
 
 function Dashboard() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="dashboard-layout">
-      <aside className="dashboard-sidebar">
+      <aside
+        className={`dashboard-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}
+      >
+        <button
+          className="close-menu"
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Close navigation menu"
+        >
+          &times;
+        </button>
+
         <h2 className="dashboard-logo logo-link">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -20,7 +33,11 @@ function Dashboard() {
         </h2>
 
         <nav className="dashboard-nav">
-          <Link to="/dashboard" className="active logo-link">
+          <Link
+            to="/dashboard"
+            className="active logo-link"
+            onClick={() => setSidebarOpen(false)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -33,7 +50,11 @@ function Dashboard() {
             <span>Dashboard</span>
           </Link>
 
-          <Link to="/subjects" className="logo-link">
+          <Link
+            to="/subjects"
+            className="logo-link"
+            onClick={() => setSidebarOpen(false)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -50,7 +71,7 @@ function Dashboard() {
             <span>My Subjects</span>
           </Link>
 
-          <a href="#" className="logo-link">
+          <a href="#" className="logo-link" onClick={() => setSidebarOpen(false)}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -64,7 +85,7 @@ function Dashboard() {
             Study Planner
           </a>
 
-          <a href="#" className="logo-link">
+          <a href="#" className="logo-link" onClick={() => setSidebarOpen(false)}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -100,7 +121,16 @@ function Dashboard() {
         </div>
       </aside>
 
+      {/* Main Content */}
       <main className="dashboard-main">
+        <button
+          className="menu-button"
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          aria-label="Toggle navigation menu"
+        >
+          ☰
+        </button>
+
         <header className="dashboard-header">
           <div>
             <h1>Welcome back!</h1>
@@ -129,15 +159,47 @@ function Dashboard() {
           </div>
         </section>
 
+        {/* Quick Actions */}
+        <section className="quick-actions">
+          <h3>Quick Actions</h3>
+
+          <div className="quick-actions-buttons">
+            <Link to="/subjects" className="quick-action-button">
+              + Add a Subject
+            </Link>
+
+            <Link to="/dashboard" className="quick-action-button">
+              + Create Study Session
+            </Link>
+          </div>
+        </section>
+
         {/* Dashboard Content */}
         <section className="dashboard-content">
           <div className="content-card">
             <h3>Upcoming Study Sessions</h3>
-            <p className="empty-message">No upcoming study sessions.</p>
+
+            <div className="empty-state">
+              <div className="empty-icon">📅</div>
+              <p>No upcoming study sessions</p>
+              <span>
+                Create a study session to keep track of your learning.
+              </span>
+            </div>
           </div>
 
           <div className="content-card">
             <h3>Study Progress</h3>
+
+            <div className="progress-info">
+              <span>Overall Progress</span>
+              <span>0%</span>
+            </div>
+
+            <div className="progress-bar">
+              <div className="progress-fill"></div>
+            </div>
+
             <p className="empty-message">
               Your study progress will appear here.
             </p>
