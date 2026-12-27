@@ -1,7 +1,17 @@
 import '../styles/SubjectDetail.css'
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { useSubjects } from '../context/SubjectContext'
+
 function SubjectDetail() {
+    const { id } = useParams()
+    const { subjects } = useSubjects()
+    const subject = subjects.find((subject) => subject.id === Number(id))
+    
     const [activeTab, setActiveTab] = useState('overview')
+    if (!subject) {
+        return <p>Subject Not Found.</p>
+    }
     return (
         <main className='subject-detail-page'>
             <header className='subject-detail-header'>
@@ -9,8 +19,8 @@ function SubjectDetail() {
                     ← Back to Subjects
                 </a>
                 <div className='subject-heading'>
-                    <h1>Subject Details</h1>
-                    <p>View topics, study sessions and recommended books.</p>
+                    <h1>{subject.name}</h1>
+                    <p>{subject.description}</p>
                 </div>
 
                 <button className='subject-edit-button' type='button'>
@@ -54,14 +64,22 @@ function SubjectDetail() {
                 {activeTab === 'overview' && (
                     <>
                         <h2>Subject Overview</h2>
-                        <p>Information about this subject will appear here.</p>
+                        <p>{subject.description}</p>
+                        <p>Subject Code: {subject.code}</p>
+                        <p>Total Topics: {subject.topics.length}</p>
                     </>
                 )}
 
                 {activeTab === 'topics' && (
                     <>
                         <h2>Topics</h2>
-                        <p>Topics for this subject will appear here</p>
+
+                            {subject.topics.length === 0 ? (
+                                <p>No topics added yet.</p>
+                            ) : (
+                                <p>Your topics will appear here.</p>
+                            )}
+
                     </>
                 )}
 
