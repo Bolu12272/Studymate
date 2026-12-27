@@ -1,0 +1,45 @@
+import { createContext, useContext, useState, useEffect } from 'react'
+const SubjectContext = createContext()
+
+const initialSubjects = [
+    {
+        id: 1,
+        name: 'Mathematics',
+        code: 'MTH 201',
+        description: 'Explore algebra, calculus and geometry.',
+        topics: []
+    },
+
+    {
+        id: 2,
+        name: 'Physics',
+        code: 'PHY 201',
+        description: 'Study motion. forces and energy.',
+        topics: []
+    }
+]
+
+export function SubjectProvider({children}) {
+
+    const [subjects, setSubjects] = useState(() => {
+        const savedSubjects = localStorage.getItem('studymate-subjects')
+
+        return savedSubjects ? JSON.parse(savedSubjects) : initialSubjects
+    })
+
+    useEffect(() => {
+        localStorage.setItem('studymate-subjects', JSON.stringify(subjects))
+    }, [subjects])
+
+    return (
+        <SubjectContext.Provider value={{ subjects, setSubjects }}>
+            {children}
+        </SubjectContext.Provider>
+    )
+
+    
+}
+
+export function useSubjects() {
+        return useContext(SubjectContext)
+    }
