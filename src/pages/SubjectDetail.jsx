@@ -1,5 +1,7 @@
 import '../styles/SubjectDetail.css'
+import { useState } from 'react'
 function SubjectDetail() {
+    const [activeTab, setActiveTab] = useState('overview')
     return (
         <main className='subject-detail-page'>
             <header className='subject-detail-header'>
@@ -17,19 +19,33 @@ function SubjectDetail() {
             </header>
 
             <nav className='subject-tabs'>
-                <button className='tab-button active' type='button'>
+                <button 
+                    className= {`tab-button ${activeTab === 'overview' ? 'active' : ''}`}
+                    type='button'
+                    onClick={() => setActiveTab('overview')}>
                     Overview
                 </button>
 
-                <button className='tab-button' type='button'>
+                <button 
+                    className= {`tab-button ${activeTab === 'topics' ? 'active' : ''}`}
+                    type='button'
+                    onClick={() => setActiveTab('topics')}
+                >
                     Topics
                 </button>
 
-                <button className='tab-button' type='button'>
+                <button 
+                    className= {`tab-button ${activeTab === 'sessions' ? 'active' : ''}`}
+                    type='button'
+                    onClick={() => setActiveTab('sessions')}>
                     Study Sessions
                 </button>
 
-                <button className='tab-button' type='button'>
+                <button 
+                className={`tab-button ${activeTab === 'books' ? 'active' : ''}`} 
+                type='button'
+                onClick={() => setActiveTab('books')}
+                >
                     Recommended Books
                 </button>
             </nav>
