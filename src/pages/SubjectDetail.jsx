@@ -51,8 +51,35 @@ function SubjectDetail() {
             </nav>
 
             <section className='subject-tab-content'>
-                <h2>Subject Overview</h2>
-                <p>Information about this subject will appear here.</p>
+                {activeTab === 'overview' && (
+                    <>
+                        <h2>Subject Overview</h2>
+                        <p>Information about this subject will appear here.</p>
+                    </>
+                )}
+
+                {activeTab === 'topics' && (
+                    <>
+                        <h2>Topics</h2>
+                        <p>Topics for this subject will appear here</p>
+                    </>
+                )}
+
+                {activeTab === 'sessions' && (
+                    <>
+                        <h2>Study Sessions</h2>
+                        <p>Your planned study sessions will appear here</p>
+                    </>
+                )}
+
+                {activeTab === 'books' && (
+                    <>
+                        <h2>Recommended books</h2>
+                        <p>Recommended books for this subject will appear here.</p>
+                    </>
+                )}
+
+                
             </section>
         </main>
     )
