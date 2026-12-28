@@ -1,0 +1,101 @@
+.favourites-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #F8F9FC;
+  color: #17172B;
+}
+
+.favourites-header {
+  margin-bottom: 28px;
+}
+
+.favourites-header h1 {
+  color: #6C4CF1;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.favourites-header p,
+.book-info p {
+  color: #64748B;
+}
+
+.favourites-count {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  background: #EDE9FE;
+  color: #6C4CF1;
+  font-weight: 600;
+}
+
+.empty-favourites {
+  padding: 50px 20px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+}
+
+.empty-favourites p {
+  color: #64748B;
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+}
+
+.book-card img,
+.book-placeholder {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #EDE9FE;
+}
+
+.book-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+}
+
+.book-info {
+  padding: 18px;
+}
+
+.book-info h3 {
+  margin-bottom: 8px;
+}
+
+.book-info button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #6C4CF1;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.book-info button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .favourites-page {
+    padding: 28px 5%;
+  }
+}
