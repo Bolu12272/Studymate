@@ -53,28 +53,69 @@ export function SubjectProvider({children}) {
         )
     }
 
-   function toggleTopic(subjectId, topicId) {
-    setSubjects((prevSubjects) =>
-        prevSubjects.map((subject) =>
-            subject.id === subjectId
-                ? {
-                    ...subject,
-                    topics: subject.topics.map((topic) =>
-                        topic.id === topicId
-                            ? {
-                                ...topic,
-                                completed: !topic.completed
-                            }
-                            : topic
-                    )
-                }
-                : subject
+    function toggleTopic(subjectId, topicId) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                        ...subject,
+                        topics: subject.topics.map((topic) =>
+                            topic.id === topicId
+                                ? {
+                                    ...topic,
+                                    completed: !topic.completed
+                                }
+                                : topic
+                        )
+                    }
+                    : subject
+            )
         )
-    )
-}
+    }
+
+    function editTopic(subjectId, topicId, newName) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                        ...subject,
+                        topics: subject.topics.map((topic) =>
+                            topic.id === topicId
+                                ? { ...topic, name: newName }
+                                : topic
+                        )
+                    }
+                    : subject
+            )
+        )
+    }
+
+    function deleteTopic(subjectId, topicId) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                        ...subject,
+                        topics: subject.topics.filter(
+                            (topic) => topic.id !== topicId
+                        )
+                    }
+                    : subject
+            )
+        )
+    }
+
+
 
     return (
-        <SubjectContext.Provider value={{ subjects, setSubjects, addTopic, toggleTopic }}>
+        <SubjectContext.Provider value={{ 
+            subjects, 
+            setSubjects, 
+            addTopic, 
+            toggleTopic,
+            editTopic,
+            deleteTopic
+             }}>
             {children}
         </SubjectContext.Provider>
     )

@@ -2,26 +2,53 @@ import '../styles/SubjectDetail.css'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSubjects } from '../context/SubjectContext'
+import { Trash2 } from 'lucide-react'
 
 function SubjectDetail() {
     const { id } = useParams()
-    const { subjects, addTopic, toggleTopic } = useSubjects()
+    const { subjects, addTopic, toggleTopic, editTopic, deleteTopic } = useSubjects()
     const subject = subjects.find((subject) => subject.id === Number(id))
     
     const [activeTab, setActiveTab] = useState('overview')
     const [topicName, setTopicName] = useState('')
+    const [editingTopicId, setEditingTopicId ] = useState(null)
+    const [editedTopicName, setEditedTopicName ] = useState('')
     
     if (!subject) {
         return <p>Subject Not Found.</p>
     }
 
-    function handleAddTopic(e){
+    function handleAddTopic(e,){
         e.preventDefault()
 
         if (!topicName.trim()) return
 
         addTopic(subject.id, topicName.trim())
         setTopicName('')
+    }
+
+    function handleEditTopic(e, topicId) {
+        e.preventDefault()
+
+        if (!editedTopicName.trim()) return
+
+        editTopic(subject.id, topicId, editedTopicName.trim())
+
+        setEditingTopicId(null)
+        setEditedTopicName('')
+    }
+
+    function handleCancelEdit() {
+        setEditingTopicId(null)
+        setEditedTopicName('')
+    }
+
+    function handleDeleteTopic(topicId) {
+        const confirmed = window.confirm('Are you sure you want to delete this topic?')
+
+        if (confirmed) {
+            deleteTopic(subject.id, topicId)
+        }
     }
 
     return (
@@ -102,21 +129,62 @@ function SubjectDetail() {
                             ) : (
                                 <ul className='topic-list'>
                                     {subject.topics.map((topic) => (
-                                        <li className='topic-item' key={topic.id}>
+                                    <li className='topic-item' key={topic.id}>
                                             <input
                                                 type='checkbox'
                                                 checked={topic.completed}
                                                 onChange={() => toggleTopic(subject.id, topic.id)}
                                             />
 
-                                           <span className={topic.completed ? 'topic-name completed' : 'topic-name'}>
-                                                {topic.name}
-                                           </span>
+                                            {editingTopicId === topic.id ? (
+                                                <form
+                                                    className='topic-edit-form'
+                                                    onSubmit={(e) => handleEditTopic(e, topic.id)}
+                                                >
+                                                    <input
+                                                        type='text'
+                                                        value={editedTopicName}
+                                                        onChange={(e) => setEditedTopicName(e.target.value)}
+                                                        autoFocus
+                                                    />
 
-                                           <span className={topic.completed ? 'topic-status completed-status' : 'topic-status pending-status'}>
-                                                {topic.completed ? 'Completed' : 'Pending'}
-                                           </span>
-                                        </li>
+                                                    <button type='submit'>Save</button>
+
+                                                    <button type='button' onClick={handleCancelEdit}>
+                                                        Cancel
+                                                    </button>
+                                                </form>
+                                            ) : (
+                                                <>
+                                                    <span className={topic.completed ? 'topic-name completed' : 'topic-name'}>
+                                                        {topic.name}
+                                                    </span>
+
+                                                    <span className={topic.completed ? 'topic-status completed-status' : 'topic-status pending-status'}>
+                                                        {topic.completed ? 'Completed' : 'Pending'}
+                                                    </span>
+
+                                                    <button
+                                                        type='button'
+                                                        onClick={() => {
+                                                            setEditingTopicId(topic.id)
+                                                            setEditedTopicName(topic.name)
+                                                        }}
+                                                    >
+                                                        Edit
+                                                    </button>
+
+                                                   <button
+                                                        type='button'
+                                                        className='delete-topic-button'
+                                                        onClick={() => handleDeleteTopic(topic.id)}
+                                                    >
+                                                        <Trash2 size={15} />
+                                                        Delete
+                                                   </button>
+                                                </>
+                                            )}
+                                    </li>
                                     ))}
                                 </ul>
                             )}
