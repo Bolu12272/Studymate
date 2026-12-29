@@ -12,7 +12,7 @@ const initialSubjects = [
 
     {
         id: 2,
-        name: 'Physics',
+        name: 'Physics', 
         code: 'PHY 201',
         description: 'Study motion. forces and energy.',
         topics: []
@@ -31,8 +31,30 @@ export function SubjectProvider({children}) {
         localStorage.setItem('studymate-subjects', JSON.stringify(subjects))
     }, [subjects])
 
+    function addTopic(subjectId, topicName) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                        ...subject,
+                        topics: [
+                            ...subject.topics,
+                            {
+                                id: Date.now(),
+                                name: topicName,
+                                completed: false
+                            }
+                        ]
+                    }
+                    :subject
+    
+            )
+
+        )
+    }
+
     return (
-        <SubjectContext.Provider value={{ subjects, setSubjects }}>
+        <SubjectContext.Provider value={{ subjects, setSubjects, addTopic }}>
             {children}
         </SubjectContext.Provider>
     )

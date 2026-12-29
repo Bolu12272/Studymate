@@ -5,13 +5,25 @@ import { useSubjects } from '../context/SubjectContext'
 
 function SubjectDetail() {
     const { id } = useParams()
-    const { subjects } = useSubjects()
+    const { subjects, addTopic } = useSubjects()
     const subject = subjects.find((subject) => subject.id === Number(id))
     
     const [activeTab, setActiveTab] = useState('overview')
+    const [topicName, setTopicName] = useState('')
+    
     if (!subject) {
         return <p>Subject Not Found.</p>
     }
+
+    function handleAddTopic(e){
+        e.preventDefault()
+
+        if (!topicName.trim()) return
+
+        addTopic(subject.id, topicName.trim())
+        setTopicName('')
+    }
+    
     return (
         <main className='subject-detail-page'>
             <header className='subject-detail-header'>
@@ -74,10 +86,28 @@ function SubjectDetail() {
                     <>
                         <h2>Topics</h2>
 
+                        <form onSubmit={handleAddTopic}>
+                            <input
+                                type='text'
+                                placeholder='Enter topic name'
+                                value={topicName}
+                                onChange={(e) => setTopicName(e.target.value)}
+                                />
+
+                                <button type='submit'>Add Topic</button>
+                        </form>
+
                             {subject.topics.length === 0 ? (
                                 <p>No topics added yet.</p>
                             ) : (
-                                <p>Your topics will appear here.</p>
+                                <ul>
+                                    {subject.topics.map((topic) => (
+                                        <li key={topic.id}>{topic.name}</li>
+                                    )
+                                    )
+
+                                    }
+                                </ul>
                             )}
 
                     </>
