@@ -170,4 +170,42 @@
   margin-bottom: 10px;
   color: #17172b;
   font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+
+.topic-name {
+  color: #17172b;
+  font-size: 15px;
+
+}
+
+.topic-name.completed {
+  text-decoration: line-through;
+  color: #64748B;
+}
+
+.topic-item input {
+  accent-color: #6c4cf1;
+  cursor: pointer;
+}
+
+.topic-status {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.pending-status {
+  background-color: #F59E0B;
+  color: #FFFFFF;
+}
+
+.completed-status {
+  background-color: #16A34A;
+  color: #FFFFFF;
+}
+
+

@@ -53,8 +53,28 @@ export function SubjectProvider({children}) {
         )
     }
 
+   function toggleTopic(subjectId, topicId) {
+    setSubjects((prevSubjects) =>
+        prevSubjects.map((subject) =>
+            subject.id === subjectId
+                ? {
+                    ...subject,
+                    topics: subject.topics.map((topic) =>
+                        topic.id === topicId
+                            ? {
+                                ...topic,
+                                completed: !topic.completed
+                            }
+                            : topic
+                    )
+                }
+                : subject
+        )
+    )
+}
+
     return (
-        <SubjectContext.Provider value={{ subjects, setSubjects, addTopic }}>
+        <SubjectContext.Provider value={{ subjects, setSubjects, addTopic, toggleTopic }}>
             {children}
         </SubjectContext.Provider>
     )

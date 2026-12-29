@@ -5,7 +5,7 @@ import { useSubjects } from '../context/SubjectContext'
 
 function SubjectDetail() {
     const { id } = useParams()
-    const { subjects, addTopic } = useSubjects()
+    const { subjects, addTopic, toggleTopic } = useSubjects()
     const subject = subjects.find((subject) => subject.id === Number(id))
     
     const [activeTab, setActiveTab] = useState('overview')
@@ -103,12 +103,21 @@ function SubjectDetail() {
                                 <ul className='topic-list'>
                                     {subject.topics.map((topic) => (
                                         <li className='topic-item' key={topic.id}>
-                                            {topic.name}
-                                        </li>
-                                    )
-                                    )
+                                            <input
+                                                type='checkbox'
+                                                checked={topic.completed}
+                                                onChange={() => toggleTopic(subject.id, topic.id)}
+                                            />
 
-                                    }
+                                           <span className={topic.completed ? 'topic-name completed' : 'topic-name'}>
+                                                {topic.name}
+                                           </span>
+
+                                           <span className={topic.completed ? 'topic-status completed-status' : 'topic-status pending-status'}>
+                                                {topic.completed ? 'Completed' : 'Pending'}
+                                           </span>
+                                        </li>
+                                    ))}
                                 </ul>
                             )}
 
