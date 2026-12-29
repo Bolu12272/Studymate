@@ -1,9 +1,26 @@
 import { useState } from "react";
 import "../styles/Dashboard.css";
 import { Link } from "react-router-dom";
+import { useSubjects } from "../context/SubjectContext";
 
 function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const { subjects } = useSubjects();
+
+  const totalTopics = subjects.reduce(
+    (total, subject) => total + subject.topics.length,
+    0,
+  );
+
+  const completedTopics = subjects.reduce(
+    (total, subject) =>
+      total + subject.topics.filter((topic) => topic.completed).length,
+    0,
+  );
+
+  const studyProgress =
+    totalTopics === 0 ? 0 : Math.round((completedTopics / totalTopics) * 100);
 
   return (
     <div className="dashboard-layout">
@@ -71,7 +88,11 @@ function Dashboard() {
             <span>My Subjects</span>
           </Link>
 
-          <a href="#" className="logo-link" onClick={() => setSidebarOpen(false)}>
+          <a
+            href="#"
+            className="logo-link"
+            onClick={() => setSidebarOpen(false)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -85,7 +106,11 @@ function Dashboard() {
             Study Planner
           </a>
 
-          <a href="#" className="logo-link" onClick={() => setSidebarOpen(false)}>
+          <a
+            href="#"
+            className="logo-link"
+            onClick={() => setSidebarOpen(false)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="22"
@@ -121,8 +146,6 @@ function Dashboard() {
         </div>
       </aside>
 
-
-
       {/* Main Content */}
       <main className="dashboard-main">
         <button
@@ -144,19 +167,19 @@ function Dashboard() {
         <section className="dashboard-overview">
           <div className="overview-card">
             <h3>My Subjects</h3>
-            <p className="overview-number">0</p>
+            <p className="overview-number">{subjects.length}</p>
             <span>Subjects added</span>
           </div>
 
           <div className="overview-card">
             <h3>Study Sessions</h3>
-            <p className="overview-number">0</p>
+            <p className="overview-number">{totalTopics}</p>
             <span>Sessions planned</span>
           </div>
 
           <div className="overview-card">
             <h3>Study Progress</h3>
-            <p className="overview-number">0%</p>
+            <p className="overview-number">{studyProgress}%</p>
             <span>Overall completion</span>
           </div>
         </section>
@@ -175,7 +198,6 @@ function Dashboard() {
             </Link>
           </div>
         </section>
-
 
         {/* Dashboard Content */}
         <section className="dashboard-content">
@@ -196,11 +218,14 @@ function Dashboard() {
 
             <div className="progress-info">
               <span>Overall Progress</span>
-              <span>0%</span>
+              <span>{studyProgress}%</span>
             </div>
 
             <div className="progress-bar">
-              <div className="progress-fill"></div>
+              <div
+                className="progress-fill"
+                style={{ width: "${studyProgress}%" }}
+              ></div>
             </div>
 
             <p className="empty-message">
