@@ -121,3 +121,53 @@
   }
 }
 
+
+.add-topic-form {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.add-topic-form input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.add-topic-form input:focus {
+  border-color: #6c4cf1;
+}
+
+.add-topic-form button {
+  background-color: #6c4cf1;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-topic-form button:hover {
+  background-color: #5b3fd6;
+}
+
+.topic-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.topic-item {
+  background-color: #f8f9fc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+  color: #17172b;
+  font-size: 15px;
+}

@@ -23,7 +23,7 @@ function SubjectDetail() {
         addTopic(subject.id, topicName.trim())
         setTopicName('')
     }
-    
+
     return (
         <main className='subject-detail-page'>
             <header className='subject-detail-header'>
@@ -86,7 +86,7 @@ function SubjectDetail() {
                     <>
                         <h2>Topics</h2>
 
-                        <form onSubmit={handleAddTopic}>
+                        <form className='add-topic-form' onSubmit={handleAddTopic}>
                             <input
                                 type='text'
                                 placeholder='Enter topic name'
@@ -100,9 +100,11 @@ function SubjectDetail() {
                             {subject.topics.length === 0 ? (
                                 <p>No topics added yet.</p>
                             ) : (
-                                <ul>
+                                <ul className='topic-list'>
                                     {subject.topics.map((topic) => (
-                                        <li key={topic.id}>{topic.name}</li>
+                                        <li className='topic-item' key={topic.id}>
+                                            {topic.name}
+                                        </li>
                                     )
                                     )
 
