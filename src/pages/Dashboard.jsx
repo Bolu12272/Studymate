@@ -121,6 +121,8 @@ function Dashboard() {
         </div>
       </aside>
 
+
+
       {/* Main Content */}
       <main className="dashboard-main">
         <button
@@ -173,6 +175,7 @@ function Dashboard() {
             </Link>
           </div>
         </section>
+
 
         {/* Dashboard Content */}
         <section className="dashboard-content">
