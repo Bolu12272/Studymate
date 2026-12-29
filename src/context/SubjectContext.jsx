@@ -31,6 +31,23 @@ export function SubjectProvider({children}) {
         localStorage.setItem('studymate-subjects', JSON.stringify(subjects))
     }, [subjects])
 
+    function addSubject(name, code, description) {
+        const newSubject = {
+            id: Date.now(),
+            name,
+            code,
+            description,
+            topics: []
+        }
+
+        setSubjects((prevSubjects) => [
+            ...prevSubjects,
+            newSubject
+        ]
+
+        )
+    }
+
     function addTopic(subjectId, topicName) {
         setSubjects((prevSubjects) =>
             prevSubjects.map((subject) =>
@@ -114,7 +131,8 @@ export function SubjectProvider({children}) {
             addTopic, 
             toggleTopic,
             editTopic,
-            deleteTopic
+            deleteTopic,
+            addSubject
              }}>
             {children}
         </SubjectContext.Provider>

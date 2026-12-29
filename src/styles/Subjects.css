@@ -110,3 +110,85 @@
 .progress-fill.physics-progress {
     width: 40%
 }
+
+.add-subject-form {
+  background-color: #FFFFFF;
+  padding: 24px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-subject-form h2 {
+  font-size: 22px;
+  color: #17172B;
+  margin-bottom: 4px;
+}
+
+
+.add-subject-form input,
+.add-subject-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #17172B;
+  outline: none;
+  font-family: inherit;
+}
+
+.add-subject-form textarea {
+  min-height: 110px;
+  resize: none;
+}
+
+.add-subject-form input:focus,
+.add-subject-form textarea:focus {
+  border-color: #6C4CF1;
+  box-shadow: 0 0 0 3px #EDE9FE;
+}
+
+
+.add-subject-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-subject-form button[type="submit"] {
+  background-color: #6C4CF1;
+  color: #FFFFFF;
+}
+
+.add-subject-form button[type="submit"]:hover {
+  background-color: #5B3FD6;
+}
+
+.add-subject-form button[type="button"] {
+  background-color: #EDE9FE;
+  color: #6C4CF1;
+}
+
+.add-subject-form button[type="button"]:hover {
+  background-color: #EDE9FE;
+}
+
+@media (max-width: 768px) {
+  .add-subject-form {
+    padding: 18px;
+  }
+
+  .add-subject-form button {
+    width: 100%;
+  }
+}
+
