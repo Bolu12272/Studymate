@@ -20,6 +20,7 @@ function Subjects() {
 
     const [showAddForm, setShowAddForm] = useState(false)
     const [searchTerm, setSearchTerm] = useState('')
+    const [subjectFilter, setSubjectFilter] = useState('all')
 
     const [subjectName, setSubjectName] = useState('')
     const [subjectCode, setSubjectCode] = useState('')
@@ -72,11 +73,18 @@ function Subjects() {
         setEditDescription('')
     }
 
-    const filteredSubjects = subjects.filter((subject) =>
-        subject.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        subject.code.toLowerCase().includes(searchTerm.toLowerCase())
-    )
+    const filteredSubjects = subjects.filter((subject) => {
+        const matchesSearch =
+            subject.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            subject.code.toLowerCase().includes(searchTerm.toLowerCase())
 
+        const matchesFilter =
+            subjectFilter === 'all' ||
+            (subjectFilter === 'withTopics' && subject.topics.length > 0) ||
+            (subjectFilter === 'withoutTopics' && subject.topics.length === 0)
+
+        return matchesSearch && matchesFilter
+    })
     return (
         <main className="subjects-page">
             <section className="subjects-header">
@@ -92,6 +100,14 @@ function Subjects() {
             </section>
 
             <div className='subjects-search'>
+                <select
+                    value={subjectFilter}
+                    onChange={(e) => setSubjectFilter(e.target.value)}
+                >
+                    <option value="all">All Subjects</option>
+                    <option value="withTopics">Subjects With Topics</option>
+                    <option value="withoutTopics">Subjects Without Topics</option>
+                </select>
                 <input
                     type='text'
                     placeholder='Search subjects by name or course code...'

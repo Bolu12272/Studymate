@@ -1,5 +1,10 @@
+
+/* SUBJECTS PAGE */
+
 .subjects-page {
   max-width: 1200px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 40px;
 }
@@ -29,16 +34,20 @@
   padding: 12px;
   border: 0;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 .add-subject-btn:hover {
   background-color: #5b3fd6;
 }
 
+/* SUBJECTS GRID */
+
 .subjects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  min-width: 0;
 }
 
 .subject-card {
@@ -46,6 +55,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   background-color: #ffffff;
   padding: 16px;
   border-radius: 10px;
@@ -59,27 +69,25 @@
   margin-bottom: 6px;
 }
 
-@media (max-width: 768px) {
-  .subjects-grid {
-    grid-template-columns: repeat(1, 1fr);
-  }
-
-  .subjects-page {
-    padding: 30px;
-  }
-
-  .subjects-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-}
-
 .subject-card p {
   font-size: 16px;
   color: #64748b;
   line-height: 1.5;
   margin-bottom: 6px;
+}
+
+.subject-card:hover {
+  border-color: #6c4cf1;
+  box-shadow: 0 4px 12px rgba(108, 76, 241, 0.12);
+  transform: translateY(-4px);
+}
+
+.subject-card-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-decoration: none;
+  overflow-wrap: break-word;
 }
 
 .subject-code {
@@ -91,11 +99,7 @@
   display: inline-block;
 }
 
-.subject-card:hover {
-  border-color: #6c4cf1;
-  box-shadow: 0 4px 12px rgba(108, 76, 241, 0.12);
-  transform: translateY(-4px);
-}
+/* PROGRESS */
 
 .progress-track {
   width: 100%;
@@ -114,6 +118,8 @@
 .progress-fill.physics-progress {
   width: 40%;
 }
+
+/* ADD SUBJECT FORM */
 
 .add-subject-form {
   background-color: #ffffff;
@@ -184,22 +190,7 @@
   background-color: #ede9fe;
 }
 
-@media (max-width: 768px) {
-  .add-subject-form {
-    padding: 18px;
-  }
-
-  .add-subject-form button {
-    width: 100%;
-  }
-}
-
-.subject-card-link {
-  position: relative;
-  z-index: 1;
-  display: block;
-  text-decoration: none;
-}
+/* EDIT SUBJECT BUTTON */
 
 .edit-subject-btn {
   position: relative;
@@ -217,6 +208,8 @@
 .edit-subject-btn:hover {
   background-color: #ede9fe;
 }
+
+/* DELETE SUBJECT BUTTON */
 
 .delete-subject-btn {
   display: flex;
@@ -237,10 +230,15 @@
   background-color: #FECACA;
 }
 
-/* Search Subjects */
+/* SEARCH SUBJECTS */
+
 .subjects-search {
-  width: 100%;
-  margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    width: 100%;
+    min-width: 0;
 }
 
 .subjects-search input {
@@ -253,7 +251,26 @@
   border-radius: 10px;
   font-size: 15px;
   outline: none;
+  flex: 1;
+  min-width: 0;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.subjects-search select {
+    padding: 13px 14px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #17172B;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.subjects-search input:focus,
+.subjects-search select:focus {
+    border-color: #6C4CF1;
+    box-shadow: 0 0 0 3px #EDE9FE;
 }
 
 .subjects-search input::placeholder {
@@ -265,7 +282,8 @@
   box-shadow: 0 0 0 3px #ede9fe;
 }
 
-/* No Search Results */
+/* NO SEARCH RESULTS */
+
 .no-subjects {
   grid-column: 1 / -1;
   text-align: center;
@@ -275,4 +293,82 @@
   border: 1px dashed #e5e7eb;
   border-radius: 12px;
   font-size: 15px;
+}
+
+/* GENERAL OVERFLOW PROTECTION */
+
+.subjects-page,
+.subjects-page * {
+  box-sizing: border-box;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .subjects-page {
+    padding: 24px 16px;
+  }
+
+  .subjects-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .subjects-header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .subjects-header p {
+    font-size: 16px;
+  }
+
+  .add-subject-btn {
+    width: fit-content;
+  }
+
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-card {
+    padding: 14px;
+  }
+
+  .subject-card h2 {
+    font-size: 19px;
+  }
+
+  .subject-card p {
+    font-size: 14px;
+  }
+
+  .subjects-search input {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .add-subject-form {
+    padding: 16px;
+  }
+
+  .add-subject-form button {
+    width: 100%;
+  }
+
+  .no-subjects {
+    padding: 24px 14px;
+  }
+
+  .subjects-search {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.subjects-search input,
+.subjects-search select {
+    width: 100%;
+}
 }
