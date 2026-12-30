@@ -4,7 +4,13 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 function Subjects() {
-    const { subjects, addSubject } = useSubjects()
+    const { subjects, addSubject, editSubject } = useSubjects()
+
+    const [editingSubjectId, setEditingSubjectId] = useState(null)
+
+    const [editName, setEditName] = useState('')
+    const [editCode, setEditCode] = useState('')
+    const [editDescription, setEditDescription] = useState('')
 
     const [showAddForm, setShowAddForm] = useState(false)
 
@@ -29,6 +35,34 @@ function Subjects() {
         setSubjectCode('')
         setSubjectDescription('')
         setShowAddForm(false)
+    }
+
+    function handleEditClick(subject) {
+        setEditingSubjectId(subject.id)
+
+        setEditName(subject.name)
+        setEditCode(subject.code)
+        setEditDescription(subject.description)
+    }
+
+    function handleSaveEdit(e) {
+        e.preventDefault()
+
+        if (!editName.trim() || !editCode.trim() || !editDescription.trim()) {
+            return
+        }
+
+        editSubject(
+            editingSubjectId,
+            editName.trim(),
+            editCode.trim(),
+            editDescription.trim()
+        )
+
+        setEditingSubjectId(null)
+        setEditName('')
+        setEditCode('')
+        setEditDescription('')
     }
 
     return (
@@ -80,27 +114,73 @@ function Subjects() {
                 </form>
             )}
 
-            <div className='subjects-grid'>
-                {subjects.map((subject) => (
-                    <Link
-                        key={subject.id}
-                        to={`/subjects/${subject.id}`}
-                        className='subject-card-link'
-                        >
+            {editingSubjectId !== null && (
+                <form className="add-subject-form" onSubmit={handleSaveEdit}>
+                    <h2>Edit Subject</h2>
 
-                        
-                        <article className='subject-card'>
+                    <input
+                        type="text"
+                        placeholder="Subject Name"
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Course Code"
+                        value={editCode}
+                        onChange={(e) => setEditCode(e.target.value)}
+                    />
+
+                    <textarea
+                        placeholder="Subject Description"
+                        value={editDescription}
+                        onChange={(e) => setEditDescription(e.target.value)}
+                    />
+
+                    <button type="submit">Save Changes</button>
+
+                    <button
+                        type="button"
+                        onClick={() => setEditingSubjectId(null)}
+                    >
+                        Cancel
+                    </button>
+                </form>
+            )}
+
+            <div className="subjects-grid">
+                {subjects.map((subject) => (
+                    <article className="subject-card" key={subject.id}>
+                        <Link
+                            to={`/subjects/${subject.id}`}
+                            className="subject-card-link"
+                        >
                             <h2>{subject.name}</h2>
+
                             <p>{subject.description}</p>
-                            <span className='subject-code'>
+
+                            <span className="subject-code">
                                 {subject.code}
                             </span>
-                            <p>{subject.topics.length}</p>
-                        </article>
-                    </Link>
+
+                            <p>
+                                {subject.topics.length} {subject.topics.length === 1 ? 'topic' : 'topics'}
+                            </p>
+                        </Link>
+
+                        <button
+                        type="button"
+                        className="edit-subject-btn"
+                        onClick={() => {
+                            
+                            handleEditClick(subject)
+                        }}
+                    >
+                        Edit
+                    </button>
+                    </article>
                 ))}
-
-
             </div>
         </main>
     )

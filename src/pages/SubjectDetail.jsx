@@ -6,7 +6,13 @@ import { Trash2 } from 'lucide-react'
 
 function SubjectDetail() {
     const { id } = useParams()
-    const { subjects, addTopic, toggleTopic, editTopic, deleteTopic } = useSubjects()
+    const { subjects, addTopic, toggleTopic, editTopic, deleteTopic, editSubject } = useSubjects()
+
+    const [showEditSubjectForm, setShowEditSubjectForm] = useState(false)
+
+    const [editSubjectName, setEditSubjectName] = useState('')
+    const [editSubjectCode, setEditSubjectCode] = useState('')
+    const [editSubjectDescription, setEditSubjectDescription] = useState('')
     const subject = subjects.find((subject) => subject.id === Number(id))
     
     const [activeTab, setActiveTab] = useState('overview')
@@ -51,6 +57,35 @@ function SubjectDetail() {
         }
     }
 
+    function handleOpenSubjectEdit() {
+        setEditSubjectName(subject.name)
+        setEditSubjectCode(subject.code)
+        setEditSubjectDescription(subject.description)
+
+        setShowEditSubjectForm(true)
+    }
+
+    function handleSaveSubject(e) {
+        e.preventDefault()
+
+        if (
+            !editSubjectName.trim() ||
+            !editSubjectCode.trim() ||
+            !editSubjectDescription.trim()
+        ) {
+            return
+        }
+
+        editSubject(
+            subject.id,
+            editSubjectName.trim(),
+            editSubjectCode.trim(),
+            editSubjectDescription.trim()
+        )
+
+        setShowEditSubjectForm(false)
+    }
+
     return (
         <main className='subject-detail-page'>
             <header className='subject-detail-header'>
@@ -62,10 +97,49 @@ function SubjectDetail() {
                     <p>{subject.description}</p>
                 </div>
 
-                <button className='subject-edit-button' type='button'>
+                <button
+                    className='subject-edit-button'
+                    type='button'
+                    onClick={handleOpenSubjectEdit}
+                >
                     Edit Subject
                 </button>
             </header>
+
+            {showEditSubjectForm && (
+                <form className='add-subject-form' onSubmit={handleSaveSubject}>
+                    <h2>Edit Subject</h2>
+
+                    <input
+                        type='text'
+                        placeholder='Subject Name'
+                        value={editSubjectName}
+                        onChange={(e) => setEditSubjectName(e.target.value)}
+                    />
+
+                    <input
+                        type='text'
+                        placeholder='Course Code'
+                        value={editSubjectCode}
+                        onChange={(e) => setEditSubjectCode(e.target.value)}
+                    />
+
+                    <textarea
+                        placeholder='Subject Description'
+                        value={editSubjectDescription}
+                        onChange={(e) => setEditSubjectDescription(e.target.value)}
+                    />
+
+                    <button type='submit'>Save Changes</button>
+
+                    <button
+                        type='button'
+                        onClick={() => setShowEditSubjectForm(false)}
+                    >
+                        Cancel
+                    </button>
+                </form>
+            )}
 
             <nav className='subject-tabs'>
                 <button 

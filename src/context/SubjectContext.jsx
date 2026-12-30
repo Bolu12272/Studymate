@@ -70,6 +70,22 @@ export function SubjectProvider({children}) {
         )
     }
 
+    function editSubject(subjectId, updatedName, updatedCode, updatedDescription) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                         ...subject,
+                         name: updatedName,
+                         code: updatedCode,
+                         description: updatedDescription
+                    }
+
+                    : subject
+            )
+        )
+    }
+
     function toggleTopic(subjectId, topicId) {
         setSubjects((prevSubjects) =>
             prevSubjects.map((subject) =>
@@ -132,7 +148,8 @@ export function SubjectProvider({children}) {
             toggleTopic,
             editTopic,
             deleteTopic,
-            addSubject
+            addSubject,
+            editSubject
              }}>
             {children}
         </SubjectContext.Provider>
