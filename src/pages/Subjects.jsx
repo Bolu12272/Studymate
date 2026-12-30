@@ -19,6 +19,7 @@ function Subjects() {
     const [editDescription, setEditDescription] = useState('')
 
     const [showAddForm, setShowAddForm] = useState(false)
+    const [searchTerm, setSearchTerm] = useState('')
 
     const [subjectName, setSubjectName] = useState('')
     const [subjectCode, setSubjectCode] = useState('')
@@ -71,6 +72,11 @@ function Subjects() {
         setEditDescription('')
     }
 
+    const filteredSubjects = subjects.filter((subject) =>
+        subject.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        subject.code.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+
     return (
         <main className="subjects-page">
             <section className="subjects-header">
@@ -84,6 +90,16 @@ function Subjects() {
                     + Add Subject
                 </button>
             </section>
+
+            <div className='subjects-search'>
+                <input
+                    type='text'
+                    placeholder='Search subjects by name or course code...'
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+
+            </div>
 
             {showAddForm && (
                 <form className="add-subject-form" onSubmit={handleAddSubject}>
@@ -156,7 +172,13 @@ function Subjects() {
             )}
 
             <div className="subjects-grid">
-                {subjects.map((subject) => (
+                {filteredSubjects.length === 0 ? (
+                    <p className='no-subjects'>
+                        No Subjects Found. Try Another Search.
+
+                    </p>
+                ) : (
+                    filteredSubjects.map((subject) => (
                     <article className="subject-card" key={subject.id}>
                         <Link
                             to={`/subjects/${subject.id}`}
@@ -203,7 +225,8 @@ function Subjects() {
                             Delete
                         </button>
                     </article>
-                ))}
+                ))
+            )}
             </div>
         </main>
     )
