@@ -86,6 +86,14 @@ export function SubjectProvider({children}) {
         )
     }
 
+    function deleteSubject(subjectId) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.filter(
+                (subject) => subject.id !== subjectId
+            )
+        )
+    }
+
     function toggleTopic(subjectId, topicId) {
         setSubjects((prevSubjects) =>
             prevSubjects.map((subject) =>
@@ -149,7 +157,8 @@ export function SubjectProvider({children}) {
             editTopic,
             deleteTopic,
             addSubject,
-            editSubject
+            editSubject,
+            deleteSubject
              }}>
             {children}
         </SubjectContext.Provider>

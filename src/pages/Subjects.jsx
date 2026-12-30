@@ -2,9 +2,15 @@ import '../styles/Subjects.css'
 import { useSubjects } from '../context/SubjectContext'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { Trash2 } from 'lucide-react'
 
 function Subjects() {
-    const { subjects, addSubject, editSubject } = useSubjects()
+    const { 
+        subjects, 
+        addSubject, 
+        editSubject, 
+        deleteSubject 
+    } = useSubjects()
 
     const [editingSubjectId, setEditingSubjectId] = useState(null)
 
@@ -170,15 +176,32 @@ function Subjects() {
                         </Link>
 
                         <button
-                        type="button"
-                        className="edit-subject-btn"
-                        onClick={() => {
-                            
-                            handleEditClick(subject)
-                        }}
-                    >
-                        Edit
-                    </button>
+                            type="button"
+                            className="edit-subject-btn"
+                            onClick={() => {
+                                
+                                handleEditClick(subject)
+                            }}
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            type='button'
+                            className='delete-subject-btn'
+                            onClick={() => {
+                                const confirmDelete = window.confirm(
+                                    `Are you sure you want to delete ${subject.name}?`
+                                )
+
+                                if (confirmDelete) {
+                                    deleteSubject(subject.id)
+                                }
+                            }}
+                        >
+                            <Trash2 size={16}/>
+                            Delete
+                        </button>
                     </article>
                 ))}
             </div>
