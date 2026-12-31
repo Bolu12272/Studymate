@@ -1,9 +1,10 @@
 
 import '../styles/SubjectDetail.css'
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useSubjects } from '../context/SubjectContext'
 import { Trash2 } from 'lucide-react'
+
 
 function SubjectDetail() {
     const { id } = useParams()
@@ -50,6 +51,41 @@ function SubjectDetail() {
     const [editedSessionTime, setEditedSessionTime] = useState('')
     const [editedSessionHours, setEditedSessionHours] = useState('')
     const [editedSessionMinutes, setEditedSessionMinutes] = useState('')
+
+    const [books, setBooks] = useState([])
+    const [booksLoading, setBooksLoading] = useState(false)
+    const [booksError, setBooksError] = useState('')
+    const [academicLevel, setAcademicLevel] = useState('Secondary School')
+
+    async function fetchRecommendedBooks() {
+        setBooksLoading(true)
+        setBooksError('')
+
+        try {
+            const response = await fetch(
+                `https://openlibrary.org/search.json?q=${encodeURIComponent(`${subject.name} ${academicLevel} textbook`)}&fields=key,title,author_name,first_publish_year,cover_i&limit=12`
+            )
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch recommended books.')
+            }
+
+            const data = await response.json()
+
+            setBooks(data.docs || [])
+
+        } catch (error) {
+            setBooksError(error.message)
+        } finally {
+            setBooksLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        if (activeTab === 'books' && subject) {
+            fetchRecommendedBooks()
+        }
+    }, [activeTab, subject?.id, subject?.name, academicLevel])
 
     if (!subject) {
         return <p>Subject Not Found.</p>
@@ -610,7 +646,75 @@ function SubjectDetail() {
                 {activeTab === 'books' && (
                     <>
                         <h2>Recommended Books</h2>
-                        <p>Recommended books for this subject will appear here.</p>
+
+                        <div className='academic-level-filter'>
+                            <label htmlFor='academic-level'>
+                                Academic Level:
+                            </label>
+
+                            <select
+                                id='academic-level'
+                                value={academicLevel}
+                                onChange={(e) => setAcademicLevel(e.target.value)}
+                            >
+                                <option value='Secondary School'>
+                                    Secondary School
+                                </option>
+
+                                <option value='University'>
+                                    University
+                                </option>
+                            </select>
+                        </div>
+
+                        {booksLoading && (
+                            <p>Loading recommended books...</p>
+                        )}
+
+                        {booksError && (
+                            <p>{booksError}</p>
+                        )}
+
+                        {!booksLoading && !booksError && books.length === 0 && (
+                            <p>No recommended books found for this subject.</p>
+                        )}
+
+                        {!booksLoading && !booksError && books.length > 0 && (
+                            <div className='books-list'>
+                                {books.map((book) => (
+                                    <div className='book-card' key={book.key}>
+                                        {book.cover_i ? (
+                                        <img
+                                            src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
+                                            alt={`Cover of ${book.title}`}
+                                            className='book-cover'
+                                        />
+                                    ) : (
+                                        <div className='book-cover-placeholder'>
+                                            No Cover Available
+                                        </div>
+                                    )}
+                                        <h3>{book.title}</h3>
+                                        <p>
+                                            Author: {book.author_name?.join(', ') || 'Unknown author'}
+                                        </p>
+
+                                        <p>
+                                            First Published: {book.first_publish_year || 'Not available'}
+                                        </p>
+
+                                        <a
+                                            href={`https://openlibrary.org${book.key}`}
+                                            target='_blank'
+                                            rel='noopener noreferrer'
+                                            className='view-book-button'
+                                        >
+                                            View Book
+                                        </a>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </>
                 )}
 

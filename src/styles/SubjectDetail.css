@@ -474,3 +474,131 @@
     color: #64748B;
     text-decoration: line-through;
 }
+
+/* Recommended Books */
+
+.academic-level-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.academic-level-filter label {
+  color: #17172b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.academic-level-filter select {
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #17172b;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.academic-level-filter select:focus {
+  border-color: #6c4cf1;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.books-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.book-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  border-color: #6c4cf1;
+  box-shadow: 0 4px 12px rgba(108, 76, 241, 0.1);
+}
+
+.book-card h3 {
+  color: #17172b;
+  font-size: 17px;
+  margin: 0;
+}
+
+.book-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.book-cover {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 6px;
+  background-color: #f8f9fc;
+}
+
+.book-cover-placeholder {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ede9fe;
+  color: #64748b;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.view-book-button {
+  display: inline-block;
+  background-color: #6c4cf1;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.view-book-button:hover {
+  background-color: #5b3fd6;
+}
+
+.view-book-button:focus-visible {
+  outline: 3px solid #ddd6fe;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .academic-level-filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .academic-level-filter select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .books-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+

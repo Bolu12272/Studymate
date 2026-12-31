@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 
+
 function Subjects() {
     const { 
         subjects, 
