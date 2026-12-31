@@ -275,3 +275,202 @@
 .delete-topic-button:hover {
   background-color: #fee2e2;
 }
+
+/* Study Sessions */
+
+.add-session-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.add-session-form input,
+.session-edit-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-session-form input:focus,
+.session-edit-form input:focus {
+  border-color: #6c4cf1;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.add-session-form button,
+.session-edit-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6c4cf1;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-session-form button:hover,
+.session-edit-form button:hover {
+  background-color: #5b3fd6;
+}
+
+.session-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #f8f9fc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.session-item p {
+  margin: 5px 0;
+}
+
+.session-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.session-edit-form button {
+  width: fit-content;
+}
+
+.session-edit-form button:last-child {
+  background-color: #ede9fe;
+  color: #6c4cf1;
+}
+
+.session-edit-form button:last-child:hover {
+  background-color: #ddd6fe;
+}
+
+.delete-session-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-session-button:hover {
+  background-color: #fecaca;
+}
+
+@media (max-width: 768px) {
+  .add-session-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .add-session-form input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .add-session-form button {
+    grid-column: 1 / -1;
+  }
+
+  .session-edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .session-item {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-session-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-session-form input:first-child,
+  .add-session-form button {
+    grid-column: auto;
+  }
+}
+
+/* Edit Study Session Button */
+
+.session-item > button:not(.delete-session-button) {
+  background-color: #ede9fe;
+  color: #6c4cf1;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.session-item > button:not(.delete-session-button):hover {
+  background-color: #ddd6fe;
+}
+
+/* Study Session Completion */
+.session-completion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.session-completion input {
+    width: 17px;
+    height: 17px;
+    accent-color: #6C4CF1;
+    cursor: pointer;
+}
+
+.session-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.session-status.pending-status {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.session-status.completed-status {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/* Completed Study Session */
+.completed-session {
+    border-color: #16A34A;
+    background-color: #F0FDF4;
+}
+
+.completed-session h3 {
+    color: #64748B;
+    text-decoration: line-through;
+}

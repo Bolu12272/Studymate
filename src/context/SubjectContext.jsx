@@ -7,7 +7,8 @@ const initialSubjects = [
         name: 'Mathematics',
         code: 'MTH 201',
         description: 'Explore algebra, calculus and geometry.',
-        topics: []
+        topics: [],
+        sessions: []
     },
 
     {
@@ -15,7 +16,8 @@ const initialSubjects = [
         name: 'Physics', 
         code: 'PHY 201',
         description: 'Study motion. forces and energy.',
-        topics: []
+        topics: [],
+        sessions: []
     }
 ]
 
@@ -37,7 +39,8 @@ export function SubjectProvider({children}) {
             name,
             code,
             description,
-            topics: []
+            topics: [],
+            sessions: []
         }
 
         setSubjects((prevSubjects) => [
@@ -67,6 +70,78 @@ export function SubjectProvider({children}) {
     
             )
 
+        )
+    }
+
+    function addSession(subjectId, sessionData) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                         ...subject,
+                         sessions: [
+                              ...(subject.sessions || []),
+                              {
+                                 id: Date.now(),
+                                 ...sessionData
+                              }
+                         ]
+                    }
+                    : subject
+            )
+        )
+    }
+
+    function editSession(subjectId, sessionId, updatedData) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                         ...subject,
+                         sessions: (subject.sessions || []).map((session) =>
+                            session.id === sessionId
+                                ? { ...session, ...updatedData}
+                                : session
+                        )
+                    }
+                    : subject
+
+            )
+        )
+    }
+
+    function deleteSession(subjectId, sessionId) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                         ...subject,
+                         sessions: (subject.sessions || []).filter(
+                            (session) => session.id !== sessionId 
+                         )
+                    }
+                    : subject
+            )
+        )
+    }
+
+    function toggleSessionCompleted(subjectId, sessionId) {
+        setSubjects((prevSubjects) =>
+            prevSubjects.map((subject) =>
+                subject.id === subjectId
+                    ? {
+                        ...subject,
+                        sessions: (subject.sessions || []).map((session) =>
+                            session.id === sessionId
+                                ? {
+                                    ...session,
+                                    completed: !session.completed
+                                }
+                                : session
+                        )
+                    }
+                    : subject
+            )
         )
     }
 
@@ -158,7 +233,11 @@ export function SubjectProvider({children}) {
             deleteTopic,
             addSubject,
             editSubject,
-            deleteSubject
+            deleteSubject,
+            addSession,
+            editSession,
+            deleteSession,
+            toggleSessionCompleted
              }}>
             {children}
         </SubjectContext.Provider>

@@ -1,30 +1,77 @@
+
 import '../styles/SubjectDetail.css'
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useSubjects } from '../context/SubjectContext'
 import { Trash2 } from 'lucide-react'
 
 function SubjectDetail() {
     const { id } = useParams()
-    const { subjects, addTopic, toggleTopic, editTopic, deleteTopic, editSubject } = useSubjects()
+
+    const {
+        subjects,
+        addTopic,
+        toggleTopic,
+        editTopic,
+        deleteTopic,
+        editSubject,
+        addSession,
+        editSession,
+        deleteSession,
+        toggleSessionCompleted
+    } = useSubjects()
 
     const [showEditSubjectForm, setShowEditSubjectForm] = useState(false)
 
     const [editSubjectName, setEditSubjectName] = useState('')
     const [editSubjectCode, setEditSubjectCode] = useState('')
     const [editSubjectDescription, setEditSubjectDescription] = useState('')
-    const subject = subjects.find((subject) => subject.id === Number(id))
-    
+
+    const subject = subjects.find(
+        (subject) => subject.id === Number(id)
+    )
+
     const [activeTab, setActiveTab] = useState('overview')
+
     const [topicName, setTopicName] = useState('')
-    const [editingTopicId, setEditingTopicId ] = useState(null)
-    const [editedTopicName, setEditedTopicName ] = useState('')
-    
+    const [editingTopicId, setEditingTopicId] = useState(null)
+    const [editedTopicName, setEditedTopicName] = useState('')
+
+    const [sessionTitle, setSessionTitle] = useState('')
+    const [sessionDate, setSessionDate] = useState('')
+    const [sessionTime, setSessionTime] = useState('')
+    const [sessionHours, setSessionHours] = useState('')
+    const [sessionMinutes, setSessionMinutes] = useState('')
+
+    const [editingSessionId, setEditingSessionId] = useState(null)
+
+    const [editedSessionTitle, setEditedSessionTitle] = useState('')
+    const [editedSessionDate, setEditedSessionDate] = useState('')
+    const [editedSessionTime, setEditedSessionTime] = useState('')
+    const [editedSessionHours, setEditedSessionHours] = useState('')
+    const [editedSessionMinutes, setEditedSessionMinutes] = useState('')
+
     if (!subject) {
         return <p>Subject Not Found.</p>
     }
 
-    function handleAddTopic(e,){
+    // Format duration into hours and minutes
+    function formatDuration(totalMinutes) {
+        const hours = Math.floor(Number(totalMinutes) / 60)
+        const minutes = Number(totalMinutes) % 60
+
+        if (hours === 0) {
+            return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`
+        }
+
+        if (minutes === 0) {
+            return `${hours} ${hours === 1 ? 'hour' : 'hours'}`
+        }
+
+        return `${hours} ${hours === 1 ? 'hour' : 'hours'} ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`
+    }
+
+    function handleAddTopic(e) {
         e.preventDefault()
 
         if (!topicName.trim()) return
@@ -50,7 +97,9 @@ function SubjectDetail() {
     }
 
     function handleDeleteTopic(topicId) {
-        const confirmed = window.confirm('Are you sure you want to delete this topic?')
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this topic?'
+        )
 
         if (confirmed) {
             deleteTopic(subject.id, topicId)
@@ -86,12 +135,117 @@ function SubjectDetail() {
         setShowEditSubjectForm(false)
     }
 
+    function handleAddSession(e) {
+        e.preventDefault()
+
+        const hours = Number(sessionHours || 0)
+        const minutes = Number(sessionMinutes || 0)
+
+        const totalMinutes = hours * 60 + minutes
+
+        if (
+            !sessionTitle.trim() ||
+            !sessionDate ||
+            !sessionTime ||
+            totalMinutes < 1 ||
+            hours < 0 ||
+            minutes < 0 ||
+            minutes > 59
+        ) {
+            return
+        }
+
+        addSession(subject.id, {
+            title: sessionTitle.trim(),
+            date: sessionDate,
+            time: sessionTime,
+            duration: totalMinutes
+        })
+
+        setSessionTitle('')
+        setSessionDate('')
+        setSessionTime('')
+        setSessionHours('')
+        setSessionMinutes('')
+    }
+
+    function handleStartEditSession(session) {
+        setEditingSessionId(session.id)
+
+        setEditedSessionTitle(session.title)
+        setEditedSessionDate(session.date)
+        setEditedSessionTime(session.time)
+
+        const totalMinutes = Number(session.duration)
+
+        setEditedSessionHours(
+            Math.floor(totalMinutes / 60)
+        )
+
+        setEditedSessionMinutes(
+            totalMinutes % 60
+        )
+    }
+
+    function handleSaveSession(e) {
+        e.preventDefault()
+
+        const hours = Number(editedSessionHours || 0)
+        const minutes = Number(editedSessionMinutes || 0)
+
+        const totalMinutes = hours * 60 + minutes
+
+        if (
+            !editedSessionTitle.trim() ||
+            !editedSessionDate ||
+            !editedSessionTime ||
+            totalMinutes < 1 ||
+            hours < 0 ||
+            minutes < 0 ||
+            minutes > 59
+        ) {
+            return
+        }
+
+        editSession(subject.id, editingSessionId, {
+            title: editedSessionTitle.trim(),
+            date: editedSessionDate,
+            time: editedSessionTime,
+            duration: totalMinutes
+        })
+
+        handleCancelSessionEdit()
+    }
+
+    function handleCancelSessionEdit() {
+        setEditingSessionId(null)
+
+        setEditedSessionTitle('')
+        setEditedSessionDate('')
+        setEditedSessionTime('')
+        setEditedSessionHours('')
+        setEditedSessionMinutes('')
+    }
+
+    function handleDeleteSession(sessionId) {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this study session?'
+        )
+
+        if (confirmed) {
+            deleteSession(subject.id, sessionId)
+        }
+    }
+
     return (
         <main className='subject-detail-page'>
+
             <header className='subject-detail-header'>
-                <a href='/subjects' className='back-link'>
+
+                <Link to='/subjects' className='back-link'>
                     ← Back to Subjects
-                </a>
+                </Link>
+
                 <div className='subject-heading'>
                     <h1>{subject.name}</h1>
                     <p>{subject.description}</p>
@@ -104,10 +258,14 @@ function SubjectDetail() {
                 >
                     Edit Subject
                 </button>
+
             </header>
 
             {showEditSubjectForm && (
-                <form className='add-subject-form' onSubmit={handleSaveSubject}>
+                <form
+                    className='add-subject-form'
+                    onSubmit={handleSaveSubject}
+                >
                     <h2>Edit Subject</h2>
 
                     <input
@@ -142,38 +300,43 @@ function SubjectDetail() {
             )}
 
             <nav className='subject-tabs'>
-                <button 
-                    className= {`tab-button ${activeTab === 'overview' ? 'active' : ''}`}
+
+                <button
+                    className={`tab-button ${activeTab === 'overview' ? 'active' : ''}`}
                     type='button'
-                    onClick={() => setActiveTab('overview')}>
+                    onClick={() => setActiveTab('overview')}
+                >
                     Overview
                 </button>
 
-                <button 
-                    className= {`tab-button ${activeTab === 'topics' ? 'active' : ''}`}
+                <button
+                    className={`tab-button ${activeTab === 'topics' ? 'active' : ''}`}
                     type='button'
                     onClick={() => setActiveTab('topics')}
                 >
                     Topics
                 </button>
 
-                <button 
-                    className= {`tab-button ${activeTab === 'sessions' ? 'active' : ''}`}
+                <button
+                    className={`tab-button ${activeTab === 'sessions' ? 'active' : ''}`}
                     type='button'
-                    onClick={() => setActiveTab('sessions')}>
+                    onClick={() => setActiveTab('sessions')}
+                >
                     Study Sessions
                 </button>
 
-                <button 
-                className={`tab-button ${activeTab === 'books' ? 'active' : ''}`} 
-                type='button'
-                onClick={() => setActiveTab('books')}
+                <button
+                    className={`tab-button ${activeTab === 'books' ? 'active' : ''}`}
+                    type='button'
+                    onClick={() => setActiveTab('books')}
                 >
                     Recommended Books
                 </button>
+
             </nav>
 
             <section className='subject-tab-content'>
+
                 {activeTab === 'overview' && (
                     <>
                         <h2>Subject Overview</h2>
@@ -187,104 +350,274 @@ function SubjectDetail() {
                     <>
                         <h2>Topics</h2>
 
-                        <form className='add-topic-form' onSubmit={handleAddTopic}>
+                        <form
+                            className='add-topic-form'
+                            onSubmit={handleAddTopic}
+                        >
                             <input
                                 type='text'
                                 placeholder='Enter topic name'
                                 value={topicName}
                                 onChange={(e) => setTopicName(e.target.value)}
-                                />
+                            />
 
-                                <button type='submit'>Add Topic</button>
+                            <button type='submit'>Add Topic</button>
                         </form>
 
-                            {subject.topics.length === 0 ? (
-                                <p>No topics added yet.</p>
-                            ) : (
-                                <ul className='topic-list'>
-                                    {subject.topics.map((topic) => (
+                        {subject.topics.length === 0 ? (
+                            <p>No topics added yet.</p>
+                        ) : (
+                            <ul className='topic-list'>
+
+                                {subject.topics.map((topic) => (
                                     <li className='topic-item' key={topic.id}>
-                                            <input
-                                                type='checkbox'
-                                                checked={topic.completed}
-                                                onChange={() => toggleTopic(subject.id, topic.id)}
-                                            />
 
-                                            {editingTopicId === topic.id ? (
-                                                <form
-                                                    className='topic-edit-form'
-                                                    onSubmit={(e) => handleEditTopic(e, topic.id)}
+                                        <input
+                                            type='checkbox'
+                                            checked={topic.completed}
+                                            onChange={() => toggleTopic(subject.id, topic.id)}
+                                        />
+
+                                        {editingTopicId === topic.id ? (
+                                            <form
+                                                className='topic-edit-form'
+                                                onSubmit={(e) => handleEditTopic(e, topic.id)}
+                                            >
+                                                <input
+                                                    type='text'
+                                                    value={editedTopicName}
+                                                    onChange={(e) => setEditedTopicName(e.target.value)}
+                                                    autoFocus
+                                                />
+
+                                                <button type='submit'>Save</button>
+
+                                                <button
+                                                    type='button'
+                                                    onClick={handleCancelEdit}
                                                 >
-                                                    <input
-                                                        type='text'
-                                                        value={editedTopicName}
-                                                        onChange={(e) => setEditedTopicName(e.target.value)}
-                                                        autoFocus
-                                                    />
+                                                    Cancel
+                                                </button>
+                                            </form>
+                                        ) : (
+                                            <>
+                                                <span className={topic.completed ? 'topic-name completed' : 'topic-name'}>
+                                                    {topic.name}
+                                                </span>
 
-                                                    <button type='submit'>Save</button>
+                                                <span className={topic.completed ? 'topic-status completed-status' : 'topic-status pending-status'}>
+                                                    {topic.completed ? 'Completed' : 'Pending'}
+                                                </span>
 
-                                                    <button type='button' onClick={handleCancelEdit}>
-                                                        Cancel
-                                                    </button>
-                                                </form>
-                                            ) : (
-                                                <>
-                                                    <span className={topic.completed ? 'topic-name completed' : 'topic-name'}>
-                                                        {topic.name}
-                                                    </span>
+                                                <button
+                                                    type='button'
+                                                    onClick={() => {
+                                                        setEditingTopicId(topic.id)
+                                                        setEditedTopicName(topic.name)
+                                                    }}
+                                                >
+                                                    Edit
+                                                </button>
 
-                                                    <span className={topic.completed ? 'topic-status completed-status' : 'topic-status pending-status'}>
-                                                        {topic.completed ? 'Completed' : 'Pending'}
-                                                    </span>
+                                                <button
+                                                    type='button'
+                                                    className='delete-topic-button'
+                                                    onClick={() => handleDeleteTopic(topic.id)}
+                                                >
+                                                    <Trash2 size={15} />
+                                                    Delete
+                                                </button>
+                                            </>
+                                        )}
 
-                                                    <button
-                                                        type='button'
-                                                        onClick={() => {
-                                                            setEditingTopicId(topic.id)
-                                                            setEditedTopicName(topic.name)
-                                                        }}
-                                                    >
-                                                        Edit
-                                                    </button>
-
-                                                   <button
-                                                        type='button'
-                                                        className='delete-topic-button'
-                                                        onClick={() => handleDeleteTopic(topic.id)}
-                                                    >
-                                                        <Trash2 size={15} />
-                                                        Delete
-                                                   </button>
-                                                </>
-                                            )}
                                     </li>
-                                    ))}
-                                </ul>
-                            )}
+                                ))}
 
+                            </ul>
+                        )}
                     </>
                 )}
 
                 {activeTab === 'sessions' && (
                     <>
                         <h2>Study Sessions</h2>
-                        <p>Your planned study sessions will appear here</p>
+
+                        <form
+                            className='add-session-form'
+                            onSubmit={handleAddSession}
+                        >
+
+                            <input
+                                type='text'
+                                placeholder='Session Title'
+                                value={sessionTitle}
+                                onChange={(e) => setSessionTitle(e.target.value)}
+                            />
+
+                            <input
+                                type='date'
+                                value={sessionDate}
+                                onChange={(e) => setSessionDate(e.target.value)}
+                            />
+
+                            <input
+                                type='time'
+                                value={sessionTime}
+                                onChange={(e) => setSessionTime(e.target.value)}
+                            />
+
+                            <input
+                                type='number'
+                                placeholder='Hours'
+                                min='0'
+                                value={sessionHours}
+                                onChange={(e) => setSessionHours(e.target.value)}
+                            />
+
+                            <input
+                                type='number'
+                                placeholder='Minutes'
+                                min='0'
+                                max='59'
+                                value={sessionMinutes}
+                                onChange={(e) => setSessionMinutes(e.target.value)}
+                            />
+
+                            <button type='submit'>
+                                Add Study Session
+                            </button>
+
+                        </form>
+
+                        {(subject.sessions || []).length === 0 ? (
+                            <p>No study sessions planned yet.</p>
+                        ) : (
+                            <ul className='session-list'>
+
+                                {subject.sessions.map((session) => (
+                                    <li
+                                        className={session.completed
+                                            ? 'session-item completed-session'
+                                            : 'session-item'}
+                                        key={session.id}
+                                    >
+
+                                        {editingSessionId === session.id ? (
+                                            <form
+                                                className='session-edit-form'
+                                                onSubmit={handleSaveSession}
+                                            >
+
+                                                <input
+                                                    type='text'
+                                                    value={editedSessionTitle}
+                                                    onChange={(e) => setEditedSessionTitle(e.target.value)}
+                                                />
+
+                                                <input
+                                                    type='date'
+                                                    value={editedSessionDate}
+                                                    onChange={(e) => setEditedSessionDate(e.target.value)}
+                                                />
+
+                                                <input
+                                                    type='time'
+                                                    value={editedSessionTime}
+                                                    onChange={(e) => setEditedSessionTime(e.target.value)}
+                                                />
+
+                                                <input
+                                                    type='number'
+                                                    placeholder='Hours'
+                                                    min='0'
+                                                    value={editedSessionHours}
+                                                    onChange={(e) => setEditedSessionHours(e.target.value)}
+                                                />
+
+                                                <input
+                                                    type='number'
+                                                    placeholder='Minutes'
+                                                    min='0'
+                                                    max='59'
+                                                    value={editedSessionMinutes}
+                                                    onChange={(e) => setEditedSessionMinutes(e.target.value)}
+                                                />
+
+                                                <button type='submit'>
+                                                    Save Changes
+                                                </button>
+
+                                                <button
+                                                    type='button'
+                                                    onClick={handleCancelSessionEdit}
+                                                >
+                                                    Cancel
+                                                </button>
+
+                                            </form>
+                                        ) : (
+                                            <>
+                                                <h3>{session.title}</h3>
+
+                                                <p>Date: {session.date}</p>
+                                                <p>Time: {session.time}</p>
+
+                                                <p>
+                                                    Duration: {formatDuration(session.duration)}
+                                                </p>
+
+                                                <label className='session-completion'>
+                                                    <input
+                                                        type='checkbox'
+                                                        checked={Boolean(session.completed)}
+                                                        onChange={() => toggleSessionCompleted(subject.id, session.id)}
+                                                    />
+
+                                                    <span className={session.completed
+                                                        ? 'session-status completed-status'
+                                                        : 'session-status pending-status'}
+                                                    >
+                                                        {session.completed ? 'Completed' : 'Pending'}
+                                                    </span>
+                                                </label>
+
+                                                <button
+                                                    type='button'
+                                                    onClick={() => handleStartEditSession(session)}
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    type='button'
+                                                    className='delete-session-button'
+                                                    onClick={() => handleDeleteSession(session.id)}
+                                                >
+                                                    <Trash2 size={15} />
+                                                    Delete
+                                                </button>
+                                            </>
+                                        )}
+
+                                    </li>
+                                ))}
+
+                            </ul>
+                        )}
                     </>
                 )}
 
                 {activeTab === 'books' && (
                     <>
-                        <h2>Recommended books</h2>
+                        <h2>Recommended Books</h2>
                         <p>Recommended books for this subject will appear here.</p>
                     </>
                 )}
 
-                
             </section>
+
         </main>
     )
 }
 
 export default SubjectDetail
-
