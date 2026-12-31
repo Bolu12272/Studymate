@@ -246,6 +246,7 @@ export function SubjectProvider({children}) {
     
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSubjects() {
-        return useContext(SubjectContext)
-    }
+    return useContext(SubjectContext)
+}

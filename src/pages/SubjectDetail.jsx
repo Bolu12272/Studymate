@@ -1,6 +1,6 @@
 
 import '../styles/SubjectDetail.css'
-import { useState,useEffect } from 'react'
+import { useState,useEffect, useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useSubjects } from '../context/SubjectContext'
 import { Trash2 } from 'lucide-react'
@@ -57,9 +57,8 @@ function SubjectDetail() {
     const [booksError, setBooksError] = useState('')
     const [academicLevel, setAcademicLevel] = useState('Secondary School')
 
-    async function fetchRecommendedBooks() {
-        setBooksLoading(true)
-        setBooksError('')
+    const fetchRecommendedBooks = useCallback(async () =>  {
+        
 
         try {
             const response = await fetch(
@@ -79,13 +78,14 @@ function SubjectDetail() {
         } finally {
             setBooksLoading(false)
         }
-    }
+    }, [subject?.name, academicLevel])
 
     useEffect(() => {
-        if (activeTab === 'books' && subject) {
+        if (activeTab === 'books' && subject?.name) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             fetchRecommendedBooks()
         }
-    }, [activeTab, subject?.id, subject?.name, academicLevel])
+    }, [activeTab, subject?.name, fetchRecommendedBooks])
 
     if (!subject) {
         return <p>Subject Not Found.</p>
@@ -364,7 +364,11 @@ function SubjectDetail() {
                 <button
                     className={`tab-button ${activeTab === 'books' ? 'active' : ''}`}
                     type='button'
-                    onClick={() => setActiveTab('books')}
+                    onClick={() => {
+                        setBooksLoading(true)
+                        setBooksError('')
+                        setActiveTab('books')
+                    }}
                 >
                     Recommended Books
                 </button>
@@ -655,7 +659,11 @@ function SubjectDetail() {
                             <select
                                 id='academic-level'
                                 value={academicLevel}
-                                onChange={(e) => setAcademicLevel(e.target.value)}
+                                onChange={(e) => {
+                                    setBooksLoading(true)
+                                    setBooksError('')
+                                    setAcademicLevel(e.target.value)
+                                }}
                             >
                                 <option value='Secondary School'>
                                     Secondary School
