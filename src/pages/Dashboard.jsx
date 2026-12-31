@@ -88,8 +88,8 @@ function Dashboard() {
             <span>My Subjects</span>
           </Link>
 
-          <a
-            href="#"
+          <Link
+            to="/planner"
             className="logo-link"
             onClick={() => setSidebarOpen(false)}
           >
@@ -103,11 +103,11 @@ function Dashboard() {
             >
               <path d="M19 4h-2V3a1 1 0 0 0-2 0v1H9V3a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3m1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7h16Zm0-9H4V7a1 1 0 0 1 1-1h2v1a1 1 0 0 0 2 0V6h6v1a1 1 0 0 0 2 0V6h2a1 1 0 0 1 1 1Z" />
             </svg>
-            Study Planner
-          </a>
+            <span>Study Planner</span>
+          </Link>
 
-          <a
-            href="#"
+          <Link
+            to="/favourites"
             className="logo-link"
             onClick={() => setSidebarOpen(false)}
           >
@@ -115,14 +115,17 @@ function Dashboard() {
               xmlns="http://www.w3.org/2000/svg"
               width="22"
               height="22"
-              viewBox="0 0 2048 2048"
+              viewBox="0 0 16 16"
               fill="currentColor"
-              aria-hidden="true"
             >
-              <path d="M1024 96q33 0 62 12t51 35t34 51t13 62q0 33-12 62t-35 51t-51 34t-62 13q-33 0-62-12t-51-35t-34-51t-13-62q0-33 12-62t35-51t51-34t62-13M337 481q0-30 11-56t30-45t46-31t57-12t56 11t45 31t31 46t12 56t-11 56t-31 46t-46 31t-56 11t-56-11t-46-30t-31-46t-11-57m-81 415q27 0 50 10t40 27t28 41t10 50q0 27-10 50t-27 40t-41 28t-50 10q-27 0-50-10t-40-27t-28-41t-10-50q0-27 10-50t27-40t41-28t50-10m113 671q0-23 9-43t24-36t35-24t44-9q23 0 43 9t36 24t24 35t9 44q0 23-9 43t-24 36t-35 24t-44 9q-23 0-43-9t-36-24t-24-35t-9-44m655 129q40 0 68 28t28 68t-28 68t-68 28t-68-28t-28-68t28-68t68-28m463-129q0-34 23-57t57-23t57 23t23 57t-23 57t-57 23t-57-23t-23-57m305-607q26 0 45 19t19 45t-19 45t-45 19t-45-19t-19-45t19-45t45-19m-225-655q36 0 68 14t56 38t38 56t14 68t-14 68t-38 56t-56 38t-68 14t-68-14t-56-38t-38-56t-14-68t14-68t38-56t56-38t68-14" />
+              <path
+                fill="#231f20"
+                d="M10.14 2.4A3.87 3.87 0 0 0 8 3.05a3.86 3.86 0 0 0-6 3.21 3.8 3.8 0 0 0 1.5 3.05l4.15 4.14a.48.48 0 0 0 .7 0l4.1-4.1a3.86 3.86 0 0 0-2.31-6.95Zm1.65 6.2L8 12.39 4.15 8.55A2.86 2.86 0 0 1 5.86 3.4a2.88 2.88 0 0 1 1.82.65.49.49 0 0 0 .64 0 2.86 2.86 0 1 1 3.47 4.55Z"
+              ></path>
             </svg>
-            Progress
-          </a>
+
+            <span>Favorites</span>
+          </Link>
         </nav>
 
         <div className="sidebar-bottom">
@@ -172,9 +175,9 @@ function Dashboard() {
           </div>
 
           <div className="overview-card">
-            <h3>Study Sessions</h3>
+            <h3>Total Topics</h3>
             <p className="overview-number">{totalTopics}</p>
-            <span>Sessions planned</span>
+            <span>Topics added</span>
           </div>
 
           <div className="overview-card">
@@ -193,7 +196,7 @@ function Dashboard() {
               + Add a Subject
             </Link>
 
-            <Link to="/dashboard" className="quick-action-button">
+            <Link to="/planner" className="quick-action-button">
               + Create Study Session
             </Link>
           </div>
@@ -224,12 +227,18 @@ function Dashboard() {
             <div className="progress-bar">
               <div
                 className="progress-fill"
-                style={{ width: "${studyProgress}%" }}
+                style={{ width: `${studyProgress}%` }}
               ></div>
             </div>
 
-            <p className="empty-message">
+            {/* <p className="empty-message">
               Your study progress will appear here.
+            </p> */}
+
+            <p className="empty-message">
+              {totalTopics === 0
+                ? "Add topics to your subjects to track your progress."
+                : `${completedTopics} of ${totalTopics} topics completed.`}
             </p>
           </div>
         </section>
