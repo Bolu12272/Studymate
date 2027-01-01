@@ -1,0 +1,106 @@
+.planner-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #f8f9fc;
+    color: #17172B;
+    min-height: 100vh;
+}
+
+.planner-page h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.planner-page form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.planner-page input {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #17172B;
+    font-size: 14px;
+}
+
+.planner-page button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #6C4CF1;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.planner-page button:hover {
+    opacity: 0.9;
+}
+
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.session-card {
+    background: #FFFFFF;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #6C4CF1;
+    border-radius: 10px;
+    padding: 16px;
+}
+.session-card h3 {
+    margin: 0 0 6px;
+    color: #17172B;
+    text-transform: capitalize;
+}
+.session-card p {
+    margin: 0;
+    color: #64748B;
+    font-size: 14px;
+}
+
+.planner-page .delete-btn {
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: #dc2626;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+}
+.planner-page .delete-btn:hover {
+    background: #dc2626;
+    opacity: 1;
+}
+
+.empty-message {
+    text-align: center;
+    color: #f59e0b;
+    font-size: 14px;
+    margin-top: 24px;
+}
+.error-message {
+    color: #DC2626;
+    background-color: #FFFFFF;
+    border: 1px solid #DC2626;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+.planner-page .edit-btn {
+    background-color:#ede9fe;
+    color: #6c4cf1;
+    border: 1px solid #6c4cf1;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 8px;
+}
